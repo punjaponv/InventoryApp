@@ -1,0 +1,28 @@
+{% extends "porkflow/base.html" %}
+{% block title %}Receipts · PorkFlow{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="mb-0">Goods Receipts</h3>
+    <a href="{% url 'porkflow:receipt_create' %}" class="btn btn-primary">➕ New</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-light">
+        <tr><th>No</th><th>Date</th><th>Warehouse</th><th>Supplier</th></tr>
+      </thead>
+      <tbody>
+        {% for r in docs %}
+        <tr>
+          <td>{{ r.doc_no }}</td>
+          <td>{{ r.doc_date|date:"Y-m-d H:i" }}</td>
+          <td>{{ r.warehouse.name }}</td>
+          <td>{{ r.supplier_name }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted">No receipts yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "porkflow/base.html" %}
+{% block title %}Home · PorkFlow{% endblock %}
+{% block content %}
+  <div class="row">
+    <div class="col-lg-8">
+      <h2 class="mb-3">Welcome to PorkFlow</h2>
+      <p class="text-muted">Quick actions</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="{% url 'porkflow:receipt_create' %}">➕ New Receipt</a>
+        <a class="btn btn-danger" href="{% url 'porkflow:issue_create' %}">➖ New Issue</a>
+        <a class="btn btn-warning" href="{% url 'porkflow:adjustment_create' %}">⚙️ New Adjustment</a>
+        <a class="btn btn-outline-secondary" href="{% url 'porkflow:ledger' %}">📊 Ledger</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

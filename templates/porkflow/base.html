@@ -1,0 +1,61 @@
+<!-- templates/porkflow/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}PorkFlow{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { padding-top: 70px; }
+    .form-error { color:#dc3545; font-size:0.9rem; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url 'porkflow:home' %}">PorkFlow</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pfNav" aria-controls="pfNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="pfNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:receipt_create' %}">New Receipt</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:issue_create' %}">New Issue</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:adjustment_create' %}">New Adjustment</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:receipt_list' %}">Receipts</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:issue_list' %}">Issues</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:adjustment_list' %}">Adjustments</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'porkflow:ledger' %}">Ledger</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Messages -->
+  <div class="container">
+    {% if messages %}
+      <div class="mt-2">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Page content -->
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
